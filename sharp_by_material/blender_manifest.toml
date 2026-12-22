@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "sharp_by_material"
+version = "1.0.0"
+name = "Sharp by Material"
+tagline = "Mark sharp edges with a different angle for each material"
+maintainer = "Bobjectdev"
+type = "add-on"
+website = "https://bobject.dev/tools/sharp-by-material/"
+
+tags = ["Mesh", "Material", "Modeling"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Bobjectdev"]
