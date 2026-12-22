@@ -1,0 +1,47 @@
+# Builds the add-on zip from the files of this repository and publishes it as a
+# GitHub release. Start it by hand: Actions > Release > Run workflow.
+# The version comes from sharp_by_material/blender_manifest.toml.
+name: Release
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Get the code
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet FETCH_HEAD
+
+      - name: Build the zip
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("sharp_by_material/blender_manifest.toml", "rb"))["version"])')
+          zip="sharp_by_material-$version.zip"
+          git archive --format=zip --output="$zip" HEAD:sharp_by_material
+          unzip -l "$zip"
+          sha256sum "$zip"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "ZIP=$zip" >> "$GITHUB_ENV"
+
+      - name: Check that the zip matches the code
+        run: |
+          mkdir check
+          unzip -q "$ZIP" -d check
+          diff -r check sharp_by_material
+
+      - name: Publish the release
+        run: |
+          gh release create "v$VERSION" "$ZIP" \
+            --target "$GITHUB_SHA" \
+            --title "Sharp by Material $VERSION" \
+            --notes "Needs Blender 4.2 or later. Download $ZIP below and drag it into the Blender window."

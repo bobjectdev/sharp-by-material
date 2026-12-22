@@ -38,6 +38,8 @@ pip install bpy
 python tests/test_sharp_by_material.py
 ```
 
+The `.zip` of each release is built from this repository by the [Release workflow](.github/workflows/release.yml).
+
 ## License
 
 GPL-3.0-or-later. Copyright 2026 Bobjectdev.
