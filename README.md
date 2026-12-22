@@ -4,6 +4,10 @@ A Blender add-on that marks sharp edges with a different angle for each material
 
 One angle for a whole asset rarely works: rubber should stay smooth where machined metal needs crisp edges. Give each material its own angle, then mark every selected object in one click.
 
+![The same torch twice, before and after](images/before-after.png)
+
+*Left: 30° everywhere, so the rubber gets hard ridges and the cut steel loses its facets. Right: one angle per material.*
+
 ## Features
 
 - Lists every material of the selected objects, with an angle next to each one. The angle is saved in the material.
@@ -22,6 +26,12 @@ Blender 4.2 or later. Download the `.zip` from the releases page and drag it int
 1. Select your objects and open the sidebar of the 3D View (`N`), tab **Sharp**.
 2. Set the angle of each material.
 3. Click **Mark Sharp Edges**. Click again after changing an angle, the mesh or its UVs.
+
+![The Sharp panel, with an angle next to each material](images/panel.png)
+
+In Edit Mode, the marked edges are drawn in light blue:
+
+![The marked edges in Edit Mode](images/sharp-edges.png)
 
 ## Good to know
 
